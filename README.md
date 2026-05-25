@@ -1,204 +1,86 @@
-## bgld
+# php-bitgesellcore-rpc
 
-<img src="Icon.png" style="height: 60px;"/>
-
-A Golang client library wrapping the BGLd JSON RPC API for Bitgesell blockchain network.
-
+PHP JSON-RPC client for a Bitgesell Core node, based on Guzzle.
 
 ## Installation
 
-```sh
-$ go get https://github.com/naftalimurgor/go-bgld
-```
-
-
-## Usage
-----
-```go
-	package main
-
-	import (
-		"github.com/naftalimurgor/go-bgld"
-		"log"
-	)
-
-	const (
-		SERVER_HOST        = "You server host"
-		SERVER_PORT        = port (int)
-		USER               = "user"
-		PASSWD             = "passwd"
-		USESSL             = false
-		WALLET_PASSPHRASE  = "WalletPassphrase"
-	)
-
-	func main() {
-		bgl, err := bgld.New(SERVER_HOST, SERVER_PORT, USER, PASSWD, USESSL)
-		if err != nil {
-			log.Fatalln(err)
-		}
-
-		//walletpassphrase
-		err = bgl.WalletPassphrase(WALLET_PASSPHRASE, 3600)
-		log.Println(err)
-
-		// backupwallet
-		err = bgl.BackupWallet("/tmp/wallet.dat")
-		log.Println(err)
-
-
-		// dumpprivkey
-		privKey, err := bgl.DumpPrivKey("1KU5DX7jKECLxh1nYhmQ7CahY7GMNMVLP3")
-		log.Println(err, privKey)
-
-	}
-```
-	
-Mores examples in example.go (in examples folder) 
-
-## Documentation
-
-Click on the button below to access the full documentation:
-
-[![GoDoc](https://godoc.org/github.com/naftalimurgor/go-bgld?status.png)](https://godoc.org/github.com/naftalimurgor/go-bgld)	
-
-
-
-## Unit tests
-[![Build Status](https://travis-ci.org/Toorop/go-bitcoind.svg)](https://travis-ci.org/toorop/go-bitcoind)
-
-More than 100 unit tests are made.
-
-To run tests:
-
-	$ go get github.com/onsi/ginkgo/ginkgo
-	$ go get github.com/onsi/gomega
-	$ ginkgo
-
-	Running Suite: BGLd Suite	
-	=============================
-	Random Seed: 1401120770
-	Will run 112 of 112 specs
-
-	•••••••••••••••••••••••••••••••••••
-	Ran 112 of 112 Specs in 0.001 seconds
-	SUCCESS! -- 112 Passed | 0 Failed | 0 Pending | 0 Skipped PASS
-
-	Ginkgo ran in 10.856335553s
-	Test Suite Passed
- 
-
-
-
-Todo
------
-* GetBlockTemplate
-* sendrawtransaction
-* signrawtransaction
-* submitblock
-
-##### Note on SSL support 
-
-Note on ssl support : bgld library doesn't verify the server's certificate chain. That means that it accepts any certificate presented by the server and any host name in that certificate. In this mode, TLS is susceptible to man-in-the-middle attacks.
-
-## bgld
-
-<img src="Icon.png" style="height: 60px;"/>
-
-A Golang client library wrapping the BGLd JSON RPC API for Bitgesell blockchain network.
-
-
-## Installation
+Clone the repository and install dependencies with Composer:
 
 ```sh
-$ go get https://github.com/naftalimurgor/go-bgld
+git clone https://github.com/BitgesellOfficial/php-bitgesellcore-rpc.git
+cd php-bitgesellcore-rpc
+composer install
 ```
-
 
 ## Usage
-----
-```go
-	package main
 
-	import (
-		"github.com/naftalimurgor/go-bgld"
-		"log"
-	)
+```php
+<?php
 
-	const (
-		SERVER_HOST        = "You server host"
-		SERVER_PORT        = port (int)
-		USER               = "user"
-		PASSWD             = "passwd"
-		USESSL             = false
-		WALLET_PASSPHRASE  = "WalletPassphrase"
-	)
+use naftalimurgor\Bitgesell\Client;
 
-	func main() {
-		bgl, err := bgld.New(SERVER_HOST, SERVER_PORT, USER, PASSWD, USESSL)
-		if err != nil {
-			log.Fatalln(err)
-		}
+require __DIR__ . '/vendor/autoload.php';
 
-		//walletpassphrase
-		err = bgl.WalletPassphrase(WALLET_PASSPHRASE, 3600)
-		log.Println(err)
+$bgld = new Client([
+    'scheme' => 'http',
+    'host' => '127.0.0.1',
+    'port' => 8332,
+    'user' => 'rpcuser',
+    'password' => 'rpcpassword',
+]);
 
-		// backupwallet
-		err = bgl.BackupWallet("/tmp/wallet.dat")
-		log.Println(err)
+$info = $bgld->getBlockchainInfo();
 
-
-		// dumpprivkey
-		privKey, err := bgl.DumpPrivKey("1KU5DX7jKECLxh1nYhmQ7CahY7GMNMVLP3")
-		log.Println(err, privKey)
-
-	}
+print_r($info->result());
 ```
-	
-Mores examples in example.go (in examples folder) 
 
-## Documentation
+The client maps unknown method calls to JSON-RPC method names. For example,
+`$bgld->getBlockHash(100)` sends a `getblockhash` RPC request with `100` as
+the first parameter.
 
-Click on the button below to access the full documentation:
+To preserve method casing, pass `preserve_case` in the configuration:
 
-[![GoDoc](https://godoc.org/github.com/naftalimurgor/go-bgld?status.png)](https://godoc.org/github.com/naftalimurgor/go-bgld)	
+```php
+$bgld = new Client([
+    'preserve_case' => true,
+    'user' => 'rpcuser',
+    'password' => 'rpcpassword',
+]);
+```
 
+## Async Requests
 
+Async calls are available by appending `Async` to the RPC method wrapper:
 
-## Unit tests
-[![Build Status](https://travis-ci.org/Toorop/go-bitcoind.svg)](https://travis-ci.org/toorop/go-bitcoind)
+```php
+$bgld
+    ->getBlockchainInfoAsync()
+    ->then(function ($response) {
+        print_r($response->result());
+    });
 
-More than 100 unit tests are made.
+$bgld->wait();
+```
 
-To run tests:
+## Configuration
 
-	$ go get github.com/onsi/ginkgo/ginkgo
-	$ go get github.com/onsi/gomega
-	$ ginkgo
+Supported connection options include:
 
-	Running Suite: BGLd Suite	
-	=============================
-	Random Seed: 1401120770
-	Will run 112 of 112 specs
+- `scheme`: `http` or `https`
+- `host`: Bitgesell Core RPC host
+- `port`: Bitgesell Core RPC port
+- `user`: RPC username
+- `password` or `pass`: RPC password
+- `ca`: path to a CA certificate file for TLS verification
+- `timeout`: request timeout
+- `preserve_case`: send RPC method names exactly as called
 
-	•••••••••••••••••••••••••••••••••••
-	Ran 112 of 112 Specs in 0.001 seconds
-	SUCCESS! -- 112 Passed | 0 Failed | 0 Pending | 0 Skipped PASS
+## Testing
 
-	Ginkgo ran in 10.856335553s
-	Test Suite Passed
- 
+```sh
+vendor/bin/phpunit
+```
 
+## License
 
-
-Todo
------
-* GetBlockTemplate
-* sendrawtransaction
-* signrawtransaction
-* submitblock
-
-##### Note on SSL support 
-
-Note on ssl support : bgld library doesn't verify the server's certificate chain. That means that it accepts any certificate presented by the server and any host name in that certificate. In this mode, TLS is susceptible to man-in-the-middle attacks.
-
+MIT
