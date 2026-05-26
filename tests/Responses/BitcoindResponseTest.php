@@ -1,9 +1,9 @@
 <?php
 
-namespace Denpa\Bitcoin\Tests\Responses;
+namespace naftalimurgor\Bitgesell\Tests\Responses;
 
-use Denpa\Bitcoin\Responses\BitcoindResponse;
-use Denpa\Bitcoin\Tests\TestCase;
+use naftalimurgor\Bitgesell\Responses\BitcoindResponse;
+use naftalimurgor\Bitgesell\Tests\TestCase;
 use GuzzleHttp\Psr7\BufferStream;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;

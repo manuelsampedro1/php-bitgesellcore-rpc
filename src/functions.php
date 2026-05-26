@@ -110,7 +110,7 @@ if (!function_exists('exception')) {
     /**
      * Gets exception handler instance.
      *
-     * @return \Denpa\Bitcoin\Exceptions\Handler
+     * @return \naftalimurgor\Bitgesell\Exceptions\Handler
      */
     function exception(): ExceptionHandler
     {

@@ -1,9 +1,9 @@
 {
-    "name": "denpa/php-bitcoinrpc",
+    "name": "naftalimurgor/php-bitgesellcore-rpc",
     "type": "library",
-    "description": "Bitcoin JSON-RPC client based on GuzzleHttp",
-    "keywords": ["bitcoin","api","jsonrpc","guzzle"],
-    "homepage": "https://github.com/denpamusic/php-bitcoinrpc",
+    "description": "Bitgesell Core JSON-RPC client based on GuzzleHttp",
+    "keywords": ["bitgesell","bgl","api","jsonrpc","guzzle"],
+    "homepage": "https://github.com/BitgesellOfficial/php-bitgesellcore-rpc",
     "license": "MIT",
     "authors": [
         {
@@ -21,7 +21,7 @@
     },
     "autoload": {
         "psr-4" : {
-            "Denpa\\Bitcoin\\": "src"
+            "naftalimurgor\\Bitgesell\\": "src"
         },
         "files" : [
             "src/functions.php"
@@ -29,7 +29,7 @@
     },
     "autoload-dev": {
         "psr-4" : {
-            "Denpa\\Bitcoin\\Tests\\": "tests"
+            "naftalimurgor\\Bitgesell\\Tests\\": "tests"
         }
     }
 }

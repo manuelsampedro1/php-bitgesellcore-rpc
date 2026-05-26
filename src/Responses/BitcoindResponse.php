@@ -8,7 +8,7 @@ use naftalimurgor\Bitgesell\Traits\Collection;
 use naftalimurgor\Bitgesell\Traits\ImmutableArray;
 use naftalimurgor\Bitgesell\Traits\SerializableContainer;
 
-class BitgeselldResponse extends Response implements
+class BitcoindResponse extends Response implements
     \ArrayAccess,
     \Countable,
     \JsonSerializable

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Denpa\Bitcoin;
+namespace naftalimurgor\Bitgesell;
 
 use naftalimurgor\Bitgesell\Traits\Collection;
 use naftalimurgor\Bitgesell\Traits\ImmutableArray;
